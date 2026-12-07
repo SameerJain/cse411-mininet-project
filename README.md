@@ -16,24 +16,22 @@ sudo mn -c
 ## Run
 
 ```bash
-sudo python3 project.py
+sudo python3 project.py            # Tasks 1-3
+sudo python3 project_modified.py   # Task 4 (h1-s1 link capped at 5 Mbps)
 ```
 
 ## What's here
 
 - `project.py` – topology + Tasks 1-3 (pingAll, normal traffic, high traffic)
-- `screenshots/` – output from our run for Tasks 1-3
-- `CSE411_Role1_Tasks1-3.docx` – write-up for Tasks 1-3
+- `project_modified.py` – Task 4, Option A: `self.addLink(h1, s1, cls=TCLink, bw=5)`
+- `screenshots/` – output from our runs
+- `CSE411_Project_Report.docx` – screenshots, comparison table, short recap
 
-## Results (our run)
+## Results (our runs)
 
 | Scenario | Bandwidth |
 |---|---|
 | Normal traffic (h2 → h1, 1 stream) | 8.60 Gbits/sec |
 | High traffic (h3 → h1, 5 streams) | 18.9 Gbits/sec total |
-| After change | (Task 4) |
-
-## Who did what
-
-- Role 1: setup, Task 1 (pingAll), Task 2 (normal traffic), Task 3 (high traffic)
-- Task 4 (change one link setting) and Task 5 (comparison table) are still open
+| After change, 1 stream | 4.69 Mbits/sec |
+| After change, 5 streams | 4.17 Mbits/sec total |
