@@ -25,7 +25,6 @@ sudo python3 project_modified.py   # Task 4 (h1-s1 link capped at 5 Mbps)
 - `project.py` – topology + Tasks 1-3 (pingAll, normal traffic, high traffic)
 - `project_modified.py` – Task 4, Option A: `self.addLink(h1, s1, cls=TCLink, bw=5)`
 - `screenshots/` – output from our runs
-- `CSE411_Project_Report.docx` – screenshots, comparison table, short recap
 
 ## Results (our runs)
 
