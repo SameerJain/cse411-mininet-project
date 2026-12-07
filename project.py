@@ -2,6 +2,37 @@
 # Role 1: Task 1 (pingAll), Task 2 (normal traffic), Task 3 (high traffic)
 # run with: sudo python3 project.py
 
+"""
+Changes from the starter code (and why):
+
+1. Printing the iperf3 output
+   was:  h2.cmd('iperf3 -c h1 -t 5')
+         h3.cmd('iperf3 -c h1 -P 5 -t 5')
+   now:  print(h2.cmd(...))
+         print(h3.cmd(...))
+   cmd() returns what the command printed, but the starter never printed
+   it, so nothing showed up for Task 2 and Task 3.
+
+2. Connecting to h1 by IP instead of by name
+   was:  iperf3 -c h1
+   now:  iperf3 -c {server}      (server = h1.IP(), which is 10.0.0.1)
+   The name "h1" only works in the Mininet CLI because the CLI swaps host
+   names for IPs. From a script the command goes to the host as-is, the
+   host can't resolve "h1", and iperf3 fails with
+   "unable to connect to server".
+
+3. Starting the server so it's ready in time
+   was:  h1.cmd('iperf3 -s &')
+   now:  h1.cmd('iperf3 -s -D')
+         time.sleep(1)
+   -D runs the server in the background, and the 1 second wait makes sure
+   it's listening before h2 tries to connect.
+
+4. Cleaning up
+   added: h1.cmd('pkill iperf3') before net.stop()
+   Otherwise the background server keeps running after the network stops.
+"""
+
 import time
 
 from mininet.topo import Topo
